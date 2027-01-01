@@ -5,7 +5,7 @@ import smtplib
 import sqlite3
 
 from flask import Flask, flash, redirect, render_template, request, session, url_for
-import mysql.connector
+
 from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
 import os
 import re
