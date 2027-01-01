@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}<title>My Notes | Notes Management</title>{% endblock %}
+{% block content %}
+<section class="notes-page notes-collection-page">
+  <div class="notes-heading">
+    <div class="notes-page-title">
+      <span class="notes-page-title-icon" aria-hidden="true">▤</span>
+      <div>
+        <h1>My Notes</h1>
+        <p class="notes-description">View, manage, and organize your notes.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="notes-toolbar" role="group" aria-label="Note tools">
+    <a class="notes-add-button" href="{{ url_for('add_note') }}">
+      <span aria-hidden="true">＋</span> Add Note
+    </a>
+  </div>
+
+  {% if notes %}
+  <div class="notes-grid">
+    {% for note in notes %}
+    <article class="note-card note-card-tone-{{ loop.index0 % 3 }}">
+      <div class="note-card-meta">
+        <div class="note-card-label">
+          <span class="note-card-icon" aria-hidden="true">▤</span>
+          <span class="note-category">{{ note.category }}</span>
+        </div>
+        <details class="note-card-menu">
+          <summary aria-label="Open note actions">
+            <span aria-hidden="true">•••</span>
+          </summary>
+          <div class="note-card-menu-panel">
+            <a href="{{ url_for('view_note', note_id=note.id) }}">View</a>
+            <a href="{{ url_for('update_note', note_id=note.id) }}">Edit</a>
+            <form
+              action="{{ url_for('delete_note', note_id=note.id) }}"
+              method="post"
+              onsubmit="return confirm('Delete this note?');"
+            >
+              <button type="submit">Delete</button>
+            </form>
+          </div>
+        </details>
+      </div>
+      <h2>
+        <a href="{{ url_for('view_note', note_id=note.id) }}">{{ note.title }}</a>
+      </h2>
+      <p>{{ note.content|truncate(180, true) }}</p>
+      <div class="note-card-footer">
+        <time datetime="{{ note.updated_at.isoformat() }}">
+          <span aria-hidden="true">▦</span>
+          {{ note.updated_at.strftime("%b %d, %Y") }}
+        </time>
+        <form
+          class="note-favorite-form"
+          action="{{ url_for('toggle_note_favorite', note_id=note.id) }}"
+          method="post"
+        >
+          <button
+            class="note-favorite-button{% if note.is_favorite %} is-favorite{% endif %}"
+            type="submit"
+            aria-label="{{ 'Remove from favorites' if note.is_favorite else 'Add to favorites' }}"
+            title="{{ 'Remove from favorites' if note.is_favorite else 'Add to favorites' }}"
+          >
+            <span aria-hidden="true">{{ "♥" if note.is_favorite else "♡" }}</span>
+          </button>
+        </form>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="notes-empty">
+    <h2>No notes yet</h2>
+    <p>Create your first note to get started.</p>
+    <a class="note-primary-button" href="{{ url_for('add_note') }}">Create Note</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

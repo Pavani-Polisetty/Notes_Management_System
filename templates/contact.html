@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+{% block title %}<title>Contact Us | Notes Management</title>{% endblock %}
+{% block content %}
+<section class="contact-page">
+  <div class="contact-copy">
+    <p class="contact-eyebrow">WE'RE HERE TO HELP</p>
+    <h1>Contact Us</h1>
+    <p class="contact-lead">
+      Send your message to our support team. We’ll reply to the email address
+      you provide.
+    </p>
+    <p>
+      You can also email us at
+      <a href="mailto:pavanipolisetty514@gmail.com">pavanipolisetty514@gmail.com</a>.
+    </p>
+
+    <h2 class="contact-subheading">How can we help?</h2>
+    <div class="contact-support-grid">
+      <article class="contact-support-item">
+        <h3>General Support</h3>
+        <p>Questions about using the notes management system.</p>
+      </article>
+      <article class="contact-support-item">
+        <h3>Notes</h3>
+        <p>Help with creating, organizing, and managing your notes.</p>
+      </article>
+      <article class="contact-support-item">
+        <h3>Account Access</h3>
+        <p>Sign-in, registration, and account assistance.</p>
+      </article>
+      <article class="contact-support-item">
+        <h3>Technical Issue</h3>
+        <p>Report a problem or unexpected behavior.</p>
+      </article>
+      <article class="contact-support-item">
+        <h3>Other</h3>
+        <p>For anything that doesn’t fit the categories above.</p>
+      </article>
+    </div>
+    <p class="contact-response-note">
+      Please include a working email address or phone number so an
+      administrator can respond.
+    </p>
+  </div>
+
+  <section class="contact-form-card" aria-labelledby="contact-form-title">
+    <h2 id="contact-form-title">Send us a message</h2>
+    {% if error %}
+    <p class="contact-status contact-status-error" role="alert">{{ error }}</p>
+    {% endif %}
+    <form action="{{ url_for('contact') }}" method="post">
+      <div class="contact-form-grid">
+        <label>
+          First Name<span aria-hidden="true">*</span>
+          <input
+            type="text"
+            name="first_name"
+            autocomplete="given-name"
+            maxlength="80"
+            placeholder="Enter the first name"
+            value="{{ form_data.get('first_name', '') if form_data else '' }}"
+            required
+          />
+        </label>
+        <label>
+          Last Name<span aria-hidden="true">*</span>
+          <input
+            type="text"
+            name="last_name"
+            autocomplete="family-name"
+            maxlength="80"
+            placeholder="Enter the last name"
+            value="{{ form_data.get('last_name', '') if form_data else '' }}"
+            required
+          />
+        </label>
+        <label>
+          Email<span aria-hidden="true">*</span>
+          <input
+            type="email"
+            name="email"
+            autocomplete="email"
+            maxlength="254"
+            placeholder="Enter Email"
+            value="{{ form_data.get('email', '') if form_data else '' }}"
+            required
+          />
+        </label>
+        <label>
+          Phone Number
+          <input
+            type="tel"
+            name="phone"
+            autocomplete="tel"
+            maxlength="30"
+            placeholder="Enter Phone number"
+            value="{{ form_data.get('phone', '') if form_data else '' }}"
+          />
+        </label>
+        <label class="contact-form-full">
+          Subject<span aria-hidden="true">*</span>
+          <input
+            type="text"
+            name="subject"
+            maxlength="160"
+            placeholder="Enter the Subject"
+            value="{{ form_data.get('subject', '') if form_data else '' }}"
+            required
+          />
+        </label>
+        <label class="contact-form-full">
+          Contact Reason<span aria-hidden="true">*</span>
+          <select name="reason" required>
+            <option
+              value=""
+              {% if not form_data or not form_data.get('reason') %}selected{% endif %}
+              disabled
+            >
+              Choose a reason
+            </option>
+            <option
+              value="general-support"
+              {% if form_data and form_data.get('reason') == 'general-support' %}selected{% endif %}
+            >
+              General Support
+            </option>
+            <option
+              value="notes"
+              {% if form_data and form_data.get('reason') == 'notes' %}selected{% endif %}
+            >
+              Notes
+            </option>
+            <option
+              value="account-access"
+              {% if form_data and form_data.get('reason') == 'account-access' %}selected{% endif %}
+            >
+              Account Access
+            </option>
+            <option
+              value="technical-issue"
+              {% if form_data and form_data.get('reason') == 'technical-issue' %}selected{% endif %}
+            >
+              Technical Issue
+            </option>
+            <option
+              value="other"
+              {% if form_data and form_data.get('reason') == 'other' %}selected{% endif %}
+            >
+              Other
+            </option>
+          </select>
+        </label>
+        <label class="contact-form-full">
+          Message<span aria-hidden="true">*</span>
+          <textarea
+            name="message"
+            rows="5"
+            maxlength="10000"
+            placeholder="Enter Message"
+            required
+          >{{ form_data.get('message', '') if form_data else '' }}</textarea>
+        </label>
+      </div>
+      <p class="contact-form-note">Fields marked * are required.</p>
+      <button class="contact-submit" type="submit">Send Message</button>
+    </form>
+  </section>
+</section>
+{% endblock %}

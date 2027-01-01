@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}<title>Edit {{ note.title }} | Notes Management</title>{% endblock %}
+{% block content %}
+<section class="notes-page note-form-page">
+  <div class="notes-heading">
+    <div>
+      <p class="contact-eyebrow">MY NOTES</p>
+      <h1>Edit Note</h1>
+      <p class="notes-description">Update the title, category or content of this note.</p>
+    </div>
+  </div>
+
+  <form
+    class="note-form-card"
+    action="{{ url_for('update_note', note_id=note.id) }}"
+    method="post"
+  >
+    <label for="title">Title</label>
+    <input
+      id="title"
+      name="title"
+      type="text"
+      maxlength="255"
+      value="{{ note.title }}"
+      required
+    />
+
+    <label for="category">Select Category <span aria-hidden="true">*</span></label>
+    <select id="category" name="category" required>
+      {% for category in categories %}
+      <option value="{{ category }}" {% if note.category == category %}selected{% endif %}>
+        {{ category }}
+      </option>
+      {% endfor %}
+    </select>
+
+    <label for="content">Your Note <span aria-hidden="true">*</span></label>
+    <textarea id="content" name="content" rows="12" required>{{ note.content }}</textarea>
+    <p class="note-form-hint">
+      Put each idea on a separate line. Your note will be saved as bullet points.
+    </p>
+
+    <div class="note-form-actions">
+      <a
+        class="note-secondary-button"
+        href="{{ url_for('view_note', note_id=note.id) }}"
+        >Cancel</a
+      >
+      <button class="note-primary-button" type="submit">Save Changes</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

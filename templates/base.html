@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {%block title%}Flask Website{%endblock%}
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}" />
+    <script src="{{url_for('static',filename='navigation.js')}}" defer></script>
+  </head>
+  <body class="{% block body_class %}{% endblock %}">
+    <header>
+      <h1>MyNotes</h1>
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <button
+        class="nav-backdrop"
+        type="button"
+        aria-label="Close navigation"
+        tabindex="-1"
+      ></button>
+      <nav id="primary-navigation">
+        {% if session.get("logged_in") %}
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('add_note') }}">Add Note</a>
+        <a href="{{ url_for('view_notes') }}">My Notes</a>
+        <a href="{{ url_for('contact') }}">Contact Us</a>
+
+        <a class="logout-trigger" href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+        <a href="{{ url_for('Home') }}">Home</a>
+        <a href="{{ url_for('About') }}">About</a>
+        <a href="{{ url_for('Register') }}">Register</a>
+        <a href="{{ url_for('login') }}">Login</a>
+        {% endif %}
+      </nav>
+    </header>
+    {% if session.get("logged_in") %}
+    <dialog
+      class="logout-dialog"
+      id="logout-dialog"
+      aria-labelledby="logout-title"
+    >
+      <div class="logout-dialog-content">
+        <h2 id="logout-title">Log out?</h2>
+        <p>Are you sure you want to log out of your account?</p>
+        <div class="logout-dialog-actions">
+          <form method="dialog">
+            <button class="logout-cancel" type="submit">Cancel</button>
+          </form>
+          <a class="logout-confirm" href="{{ url_for('logout') }}"
+            >Yes, log out</a
+          >
+        </div>
+      </div>
+    </dialog>
+    {% endif %}
+    <main>
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %}
+      <div class="flash-messages" aria-live="polite">
+        {% for category, message in messages %}
+        <p
+          class="flash-message flash-{{ category }}"
+          role="{{ 'alert' if category == 'error' else 'status' }}"
+        >
+          {{ message }}
+        </p>
+        {% endfor %}
+      </div>
+      {% endif %} {% endwith %} {%block content%}
+      <!-- This is filled by child templates -->
+      {%endblock%}
+    </main>
+    <footer class="site-footer">
+      <p>
+        &copy; 2026 Employee Management. All rights reserved. By Pavani
+        Polisetty
+      </p>
+    </footer>
+  </body>
+</html>

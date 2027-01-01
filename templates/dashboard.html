@@ -1,0 +1,67 @@
+{% extends 'base.html' %} {% block title %}<title>Dashboard</title>{% endblock
+%} {% block content %}
+<section class="dashboard-page">
+  <div class="dashboard-heading">
+    <div>
+      <p class="dashboard-eyebrow">
+        <span aria-hidden="true">✦</span> Your personal workspace
+      </p>
+      <h1>Welcome Back, <span>{{ username }}!</span></h1>
+      <p class="dashboard-description">
+        Capture your ideas, organize your thoughts, and make every moment
+        productive!
+      </p>
+    </div>
+    <a class="dashboard-create-button" href="{{ url_for('add_note') }}">
+      + Create New Note
+    </a>
+  </div>
+  <div class="dashboard-stats">
+    <article class="dashboard-stat">
+      <span class="dashboard-stat-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" focusable="false">
+          <path d="M16 8h24l10 10v36H16z" />
+          <path d="M40 8v12h10M23 30h19M23 38h14" />
+          <path class="dashboard-icon-fill" d="m35 48 13-13 6 6-13 13-8 2z" />
+        </svg>
+      </span>
+      <p>{{ notes_count }}</p>
+      <h2>Total Notes Created</h2>
+    </article>
+    <article class="dashboard-stat">
+      <span class="dashboard-stat-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" focusable="false">
+          <rect x="11" y="15" width="42" height="39" rx="5" />
+          <path
+            d="M21 9v12M43 9v12M11 27h42M21 35h5M32 35h5M43 35h1M21 44h5M32 44h5M43 44h1"
+          />
+        </svg>
+      </span>
+      <p>{{ notes_today }}</p>
+      <h2>Notes Created Today</h2>
+    </article>
+    <article class="dashboard-stat">
+      <span class="dashboard-stat-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" focusable="false">
+          <path class="dashboard-icon-fill" d="M18 10h28v45L32 44 18 55z" />
+        </svg>
+      </span>
+      <p>{{ favorite_count }}</p>
+      <h2>Favorite Notes</h2>
+    </article>
+    <article class="dashboard-stat">
+      <span class="dashboard-stat-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" focusable="false">
+          <circle class="dashboard-icon-fill" cx="32" cy="21" r="13" />
+          <path
+            class="dashboard-icon-fill"
+            d="M8 56c1-13 10-20 24-20s23 7 24 20z"
+          />
+        </svg>
+      </span>
+      <p class="dashboard-account-name">{{ username }}</p>
+      <h2>Logged In Account</h2>
+    </article>
+  </div>
+</section>
+{% endblock %}

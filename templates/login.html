@@ -1,0 +1,89 @@
+{% extends 'base.html' %} {% block title %}<title>Admin Login | NoteSpace</title
+>{% endblock %} {% block body_class %}login-page{% endblock %} {% block content %}
+
+<section class="auth-page">
+  <!-- LEFT SIDE -->
+  <div class="auth-left">
+    <h1>
+      Welcome back!<br />
+      <span>Sign in to your account</span>
+    </h1>
+
+    <div class="auth-illustration">
+      <i class="fa-solid fa-laptop"></i>
+      <div class="shield-icon">
+        <i class="fa-solid fa-shield-halved"></i>
+        <i class="fa-solid fa-check"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="auth-right">
+    <div class="auth-card">
+      <h3>Welcome back!</h3>
+
+      <p class="auth-subtitle">Sign in to your account to continue</p>
+
+      {% if message %}
+      <div class="auth-message">{{ message }}</div>
+      {% endif %}
+
+      <form action="/login" method="post">
+        <div class="auth-input">
+          <input
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            required
+          />
+        </div>
+
+        <div class="auth-input">
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="Password"
+            required
+          />
+
+          <span onclick="togglePassword()" class="password-toggle"> Show </span>
+        </div>
+
+        <div class="forgot-password">
+          <a href="{{ url_for('forgot_password') }}"> Forgot password? </a>
+        </div>
+
+        <div class="remember-me">
+          <input type="checkbox" name="remember" id="remember" />
+          <label for="remember">Remember me</label>
+        </div>
+
+        <button type="submit" class="auth-button">Sign in</button>
+      </form>
+
+      <p class="auth-switch">
+        Don't have an account?
+        <a href="/register">Sign up</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  function togglePassword() {
+    const password = document.getElementById("password");
+    const toggle = document.querySelector(".password-toggle");
+
+    if (password.type === "password") {
+      password.type = "text";
+      toggle.textContent = "Hide";
+    } else {
+      password.type = "password";
+      toggle.textContent = "Show";
+    }
+  }
+</script>
+
+{% endblock %}

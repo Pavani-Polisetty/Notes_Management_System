@@ -1,0 +1,14 @@
+{%extends 'base.html'%} {%block title%}<title>Home Page</title>{%endblock%} {%
+block body_class %}home-page{% endblock %} {%block content%}
+<div class="hero">
+  <h1>
+    Simplify Your Thoughts <br />Organize your ideas<br />
+    any time any where
+  </h1>
+  <div class="hero-actions">
+    <a class="btn-1" href="{{ url_for('About') }}">Learn More</a>
+    <a class="btn-2" href="{{ url_for('login') }}">Get started</a>
+  </div>
+</div>
+
+{%endblock%}

@@ -1,0 +1,64 @@
+{%extends 'base.html'%} {%block title%}<title>About Page</title>{%endblock%}
+{%block content%}
+<div class="about-section">
+  <div class="about-content">
+    <h1 class="about-title">About Us</h1>
+    <p>
+      NoteSpace is a simple, user-friendly, and secure Notes Management System
+      designed to help individuals organize their thoughts, ideas, and important
+      information in one place. Our platform allows users to create, view, edit,
+      delete, and manage their notes efficiently. With a clean interface and
+      easy-to-use features, users can maintain their personal notes, access
+      important information, and stay organized without any hassle. Built using
+      modern web technologies, NoteSpace provides a convenient digital space for
+      managing information, reducing manual note-taking, and improving
+      productivity.
+    </p>
+
+    <h1>Our Mission</h1>
+    <p>
+      Our mission is to make note-taking simple, efficient, and accessible by
+      providing a reliable platform where users can easily create, organize, and
+      manage their information.
+    </p>
+  </div>
+  <div>
+    <img
+      src="{{ url_for('static', filename='images/81468862-d3c6-4963-8ecc-365399f434b8.png') }}"
+      alt="Employee management"
+    />
+  </div>
+</div>
+
+<section class="features-section" aria-labelledby="features-heading">
+  <h2 id="features-heading">Features</h2>
+  <div class="feature-grid">
+    <article class="feature-card">
+      <span class="feature-number">01</span>
+      <h3>Create Notes</h3>
+      <p>Quickly create and save important notes.</p>
+    </article>
+    <article class="feature-card">
+      <span class="feature-number">02</span>
+      <h3>Manage Notes</h3>
+      <p>View, edit, and delete notes whenever required.</p>
+    </article>
+    <article class="feature-card">
+      <span class="feature-number">03</span>
+      <h3>Organize Notes</h3>
+      <p>Keep information organized and easy to access.</p>
+    </article>
+    <article class="feature-card">
+      <span class="feature-number">04</span>
+      <h3>Search Notes</h3>
+      <p>Find important information quickly.</p>
+    </article>
+    <article class="feature-card">
+      <span class="feature-number">05</span>
+      <h3>Secure Access</h3>
+      <p>Protect personal notes through user authentication.</p>
+    </article>
+  </div>
+</section>
+
+{%endblock%}

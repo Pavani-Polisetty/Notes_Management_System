@@ -1,0 +1,89 @@
+{% extends 'base.html' %} {% block title %}<title>Admin Register</title>{%
+endblock %} {% block body_class %}register-page{% endblock %} {% block content
+%}
+
+<section class="auth-page">
+  <!-- LEFT SIDE -->
+  <div class="auth-left">
+    <div class="lock-icon">
+      <i class="fa-solid fa-user-plus"></i>
+    </div>
+
+    <h1>
+      Join Employee Management<br />
+      <span>Create Your Account</span>
+    </h1>
+
+    <div class="auth-illustration">
+      <i class="fa-solid fa-laptop"></i>
+      <div class="shield-icon">
+        <i class="fa-solid fa-shield-halved"></i>
+        <i class="fa-solid fa-check"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="auth-right">
+    <div class="auth-card register-card">
+      <h3>Create Account</h3>
+
+      <p class="auth-subtitle">Register to start managing your notes</p>
+
+      {% if message %}
+      <div class="auth-message">{{ message }}</div>
+      {% endif %}
+
+      <form action="/register" method="post">
+        <div class="auth-input">
+          <input type="text" name="username" placeholder="Username" required />
+        </div>
+
+        <div class="auth-input">
+          <input
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            required
+          />
+        </div>
+
+        <div class="auth-input">
+          <input
+            id="password"
+            type="password"
+            name="password"
+            placeholder="Password"
+            required
+          />
+
+          <span onclick="togglePassword()" class="password-toggle"> Show </span>
+        </div>
+
+        <button type="submit" class="auth-button">Create Account</button>
+      </form>
+
+      <p class="auth-switch">
+        Already have an account?
+        <a href="/login">Sign in</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  function togglePassword() {
+    const password = document.getElementById("password");
+    const toggle = document.querySelector(".password-toggle");
+
+    if (password.type === "password") {
+      password.type = "text";
+      toggle.textContent = "Hide";
+    } else {
+      password.type = "password";
+      toggle.textContent = "Show";
+    }
+  }
+</script>
+
+{% endblock %}
