@@ -29,6 +29,15 @@ if "updated_at" not in note_columns:
       "UPDATE notes SET updated_at = COALESCE(created_at, CURRENT_TIMESTAMP)"
    )
 
+cursor.execute(
+   "CREATE UNIQUE INDEX IF NOT EXISTS idx_users_username_nocase "
+   "ON users(username COLLATE NOCASE)"
+)
+cursor.execute(
+   "CREATE UNIQUE INDEX IF NOT EXISTS idx_users_email_nocase "
+   "ON users(email COLLATE NOCASE)"
+)
+
 conn.commit()
 cursor.close()
 

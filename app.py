@@ -168,7 +168,7 @@ def login():
     if request.method == "GET":
         return render_template("login.html")
 
-    email = request.form["email"]
+    username = request.form.get("username", "").strip()
     password = request.form["password"]
 
     try:
@@ -182,8 +182,9 @@ def login():
     try:
 
         cursor.execute(
-            "SELECT id, username, password FROM users WHERE email = ?",
-            (email,),
+            "SELECT id, username, password, email FROM users "
+            "WHERE username = ? COLLATE NOCASE",
+            (username,),
         )
 
         user = cursor.fetchone()
@@ -201,9 +202,9 @@ def login():
 
         session.clear()
 
-        session["email"] = email
+        session["email"] = user[3]
         session["user_id"] = user[0]
-        session["username"] = user[1] or email
+        session["username"] = user[1] or username
         session["logged_in"] = True
         flash("Login successful.", "success")
         return redirect("/dashboard")
@@ -266,9 +267,16 @@ def Register():
     if request.method == "GET":
         return render_template("register.html")
 
-    username = request.form["username"]
-    email = request.form["email"]
+    username = request.form.get("username", "").strip()
+    email = request.form.get("email", "").strip()
     password = request.form["password"]
+
+    if not username or not email or not password:
+        return render_template(
+            "register.html",
+            message="Enter a username, email address, and password.",
+        )
+
     password_hash = generate_password_hash(password)
 
     db = get_connection()
@@ -276,12 +284,38 @@ def Register():
 
     try:
         cursor.execute(
-            "INSERT INTO users (username, email, password) "
-            "VALUES (?, ?, ?)",
-            (username, email, password_hash)
+            "SELECT 1 FROM users "
+            "WHERE username = ? COLLATE NOCASE OR email = ? COLLATE NOCASE "
+            "LIMIT 1",
+            (username, email),
         )
+        if cursor.fetchone():
+            return render_template(
+                "register.html",
+                message="User already exists. Please sign in or use different details.",
+            )
 
-        db.commit()
+        try:
+            cursor.execute(
+                "INSERT INTO users (username, email, password) "
+                "VALUES (?, ?, ?)",
+                (username, email, password_hash),
+            )
+            db.commit()
+        except sqlite3.IntegrityError:
+            db.rollback()
+            cursor.execute(
+                "SELECT 1 FROM users "
+                "WHERE username = ? COLLATE NOCASE "
+                "OR email = ? COLLATE NOCASE LIMIT 1",
+                (username, email),
+            )
+            if cursor.fetchone():
+                return render_template(
+                    "register.html",
+                    message="User already exists. Please sign in or use different details.",
+                )
+            raise
 
     finally:
         cursor.close()
